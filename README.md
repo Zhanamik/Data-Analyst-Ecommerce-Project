@@ -26,7 +26,6 @@ The goal of this project is to demonstrate how data analysis and visualization c
 ## Tools
 - Excel
 - MySQL
-- Chatgpt
 
 ## Dashboard Metrics
 - Total Sales
