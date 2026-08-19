@@ -1,0 +1,86 @@
+USE ecommerce_sales;
+
+CREATE TABLE sales_staging (
+    Order_ID VARCHAR(20),
+    Order_Date VARCHAR(20),
+    Customer_ID VARCHAR(20),
+    Customer_Name VARCHAR(100),
+    Gender VARCHAR(20),
+    Age INT,
+    Region VARCHAR(100),
+    City VARCHAR(100),
+    Product_ID VARCHAR(20),
+    Product VARCHAR(150),
+    Category VARCHAR(100),
+    Sub_Category VARCHAR(100),
+    Brand VARCHAR(100),
+    Quantity INT,
+    Unit_Price DECIMAL(12,2),
+    Discount DECIMAL(5,2),
+    Sales DECIMAL(12,2),
+    Cost DECIMAL(12,2),
+    Profit DECIMAL(12,2),
+    Payment_Method VARCHAR(50),
+    Order_Status VARCHAR(50),
+    Customer_Type VARCHAR(50),
+    Shipping_Days INT
+);
+
+SELECT * FROM sales_staging;
+
+-- Create CTE for checking the duplication --
+
+ WITH cte_duplicate_checker as(
+SELECT *, row_number() over(partition by Order_ID, Order_Date, Customer_ID, Customer_Name, Gender, Age,
+Region, City, Product_ID, Product, Category, Sub_Category, Brand, Quantity, Unit_Price, Discount, Sales,
+Cost, Profit, Payment_Method, Order_Status, Customer_Type, Shipping_Days) as row_num_1
+FROM sales_staging
+)SELECT * FROM cte_duplicate_checker WHERE row_num_1 > 1;
+
+
+-- Create New Table for Data Cleaning --
+
+CREATE TABLE `sales_staging_1` (
+  `Order_ID` varchar(20) DEFAULT NULL,
+  `Order_Date` varchar(20) DEFAULT NULL,
+  `Customer_ID` varchar(20) DEFAULT NULL,
+  `Customer_Name` varchar(100) DEFAULT NULL,
+  `Gender` varchar(20) DEFAULT NULL,
+  `Age` int DEFAULT NULL,
+  `Region` varchar(100) DEFAULT NULL,
+  `City` varchar(100) DEFAULT NULL,
+  `Product_ID` varchar(20) DEFAULT NULL,
+  `Product` varchar(150) DEFAULT NULL,
+  `Category` varchar(100) DEFAULT NULL,
+  `Sub_Category` varchar(100) DEFAULT NULL,
+  `Brand` varchar(100) DEFAULT NULL,
+  `Quantity` int DEFAULT NULL,
+  `Unit_Price` decimal(12,2) DEFAULT NULL,
+  `Discount` decimal(5,2) DEFAULT NULL,
+  `Sales` decimal(12,2) DEFAULT NULL,
+  `Cost` decimal(12,2) DEFAULT NULL,
+  `Profit` decimal(12,2) DEFAULT NULL,
+  `Payment_Method` varchar(50) DEFAULT NULL,
+  `Order_Status` varchar(50) DEFAULT NULL,
+  `Customer_Type` varchar(50) DEFAULT NULL,
+  `Shipping_Days` int DEFAULT NULL,
+  `row_num_1` INT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- Copy the dataset and put it in another table for removing duplicates --
+
+INSERT INTO sales_staging_1 SELECT *, row_number() over(partition by Order_ID, Order_Date, Customer_ID, Customer_Name, Gender, Age,
+Region, City, Product_ID, Product, Category, Sub_Category, Brand, Quantity, Unit_Price, Discount, Sales,
+Cost, Profit, Payment_Method, Order_Status, Customer_Type, Shipping_Days) as row_num_1 
+FROM sales_staging;
+
+
+
+
+
+
+
+
+
+
